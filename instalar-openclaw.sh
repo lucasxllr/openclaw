@@ -52,17 +52,23 @@ echo
 warn "Não apaga configurações antigas, credenciais ou serviços de outra instalação automaticamente."
 if ! ask_yes_no "Deseja continuar?"; then exit 0; fi
 
-# Pacotes de sistema.
-info "Atualizando lista de pacotes e instalando dependências..."
-sudo apt-get update
-sudo apt-get install -y curl ca-certificates git build-essential
-ok "Dependências instaladas."
+# Pré-verificação: não atualiza apt nem instala pacotes do sistema.
+# O usuário prepara o sistema previamente; aqui apenas verificamos ferramentas básicas.
+info "Verificando pré-requisitos (sem executar apt update ou instalar pacotes)..."
+for cmd in curl git; do
+  if ! command -v "$cmd" >/dev/null 2>&1; then
+    fail "O comando '$cmd' não foi encontrado. Instale-o antes de continuar (por exemplo: sudo apt install $cmd) e execute o script novamente."
+  fi
+done
+
+if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
+  warn "Node.js ou npm não encontrado. O instalador oficial tentará preparar o ambiente; se não conseguir, instale a versão exigida pelo OpenClaw e execute novamente."
+else
+  info "Node.js: $(node --version) | npm: $(npm --version)"
+fi
+ok "Pré-requisitos básicos verificados. Nenhum pacote do sistema foi instalado."
 
 # Instalação oficial do OpenClaw. O instalador configura prefixo npm local se necessário.
-if ! command -v node >/dev/null 2>&1; then
-  info "Node.js não encontrado. O instalador oficial do OpenClaw tentará preparar o ambiente."
-fi
-
 info "Executando instalador oficial do OpenClaw..."
 curl -fsSL https://openclaw.ai/install.sh | bash
 
