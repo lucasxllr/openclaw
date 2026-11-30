@@ -3,7 +3,7 @@
 # Instala no usuário atual, configura autenticação OpenAI/Anthropic e Gateway.
 set -Eeuo pipefail
 
-VERSION="1.0"
+VERSION="1.1"
 LOG="$HOME/openclaw-install-$(date +%Y%m%d-%H%M%S).log"
 
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'; BLUE='\033[0;34m'; NC='\033[0m'
@@ -43,7 +43,7 @@ if ! command -v sudo >/dev/null 2>&1; then
 fi
 
 echo "Este instalador vai:"
-echo "  1. Instalar dependências do sistema."
+echo "  1. Verificar pré-requisitos (sem atualizar apt nem instalar pacotes)."
 echo "  2. Instalar/atualizar OpenClaw no usuário atual (sem sudo npm)."
 echo "  3. Configurar login ChatGPT/Codex, Claude Code, ou ambos."
 echo "  4. Opcionalmente definir modelo principal e fallback."
